@@ -342,8 +342,8 @@
   page: '4628'
   tags:
   - '#pnrr2022'
-  title: All-Atom Simulations Elucidate the Molecular Mechanism Underlying RNA-Membrane
-    Interactions
+  title: "All-Atom Simulations Elucidate the Molecular Mechanism Underlying RNA\u2013\
+    Membrane Interactions"
   volume: '25'
   year: '2025'
 - arxiv: '2412.03595'
@@ -482,7 +482,7 @@
   page: '595'
   tags:
   - '#bookchapter'
-  title: "Molecular Dynamics Simulations of\_Chemically Modified Ribonucleotides"
+  title: Molecular Dynamics Simulations of Chemically Modified Ribonucleotides
   volume: '14'
   year: '2023'
 - authors: Piomponi
@@ -1107,7 +1107,7 @@
   title: Using the maximum entropy principle to combine simulations and solution experiments
   volume: '6'
   year: '2018'
-- authors: "Ml\xFDnsk\xFD, Bussi"
+- authors: Mly?nsky?, Bussi
   corresponding_author_positions:
   - 1
   - 2
@@ -1447,8 +1447,8 @@
   tags:
   - '#bookchapter'
   - '#erc2012'
-  title: Probing riboswitch binding sites with molecular docking, focused libraries,
-    and in-line probing assays
+  title: Probing Riboswitch Binding Sites with Molecular Docking, Focused Libraries,
+    and In-line Probing Assays
   volume: '1103'
   year: '2014'
 - arxiv: '1410.1271'
