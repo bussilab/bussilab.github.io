@@ -1413,7 +1413,7 @@
   tags:
   - '#erc2012'
   - '#iscrab2013'
-  title: 'Kissing loop interaction in adenine riboswitch: Insights from umbrella sampling
+  title: 'Kissing loop interaction in adenine riboswitch: insights from umbrella sampling
     simulations'
   volume: '16'
   year: '2015'
@@ -1494,7 +1494,7 @@
   tags:
   - '#erc2012'
   - '#iscrab2010'
-  title: 'Hamiltonian replica exchange in GROMACS: A flexible implementation'
+  title: 'Hamiltonian replica-exchange in GROMACS: a flexible implementation'
   volume: '112'
   year: '2014'
 - authors: "Jaafar, Pignedoli, Bussi, A\xEFt-Mansour, Groening, Amaya, Hirao, Fasel,\
@@ -2034,7 +2034,7 @@
   journal: SYNTHETIC METALS
   page: '755'
   title: 'Charge transport and radiative recombination in polythiophene crystals:
-    A first-principles study'
+    a first-principles study'
   volume: '139'
   year: '2003'
 - authors: Ruini, Caldas, Bussi, Ferretti, Silva, Goldoni, Molinari
