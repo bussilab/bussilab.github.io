@@ -20,6 +20,27 @@
   - '#preprint'
   title: 'Silscore: modelling siRNA potency with positional thermodynamics and data-selected
     nucleotide-identity terms'
+- authors: "Hospital, Wiecz\xF3r, Aci\u2010S\xE8che, Battistini, Behera, Bella\xEF\
+    che, Beltr\xE1n, Biggin, Bock, Bonomi, Brooks, Bussi, Carloni, Cavalli, Chavent,\
+    \ Cheatham, Chipot, Choudhary, Costa, Fraternali, Galindo\u2010Murillo, Galochkina,\
+    \ Gapsys, Gebbie\u2010Rayet, Gelly, Gelp\xED, Gohlke, Carmona, de Groot, Grothaus,\
+    \ Grubm\xFCller, Huang, Im, Johansson, Kalayan, Karami, Kleinjung, Laughton, Li,\
+    \ Lindahl, Lynch, MacKerell, Mandelli, Merz, Movilla, Municoy, Musyaffa, Nagy,\
+    \ Navarro, O'Connor, Oxenfarth, Perez, Phan, Poulain, Ranaweera, Schwalbe, Serrano\u2010\
+    Chac\xF3n, Shaytan, Sikora, de Silva, Telles de Souza, \u0160poner, Sugita, Suh,\
+    \ Tu\xF1\xF3n, Velankar, Wacker, Wilson, Zhang, Zinovjev, Orozco"
+  corresponding_author_positions:
+  - 71
+  doi: 10.1002/wcms.70100
+  handle: 20.500.11767/154890
+  issn: 1759-0876
+  journal: WILEY INTERDISCIPLINARY REVIEWS. COMPUTATIONAL MOLECULAR SCIENCE
+  page: e70100
+  tags:
+  - '#review'
+  title: Good Practices for Molecular Dynamics Simulations in the Era of FAIR Data
+  volume: '16'
+  year: '2026'
 - arxiv: '2606.18495'
   authors: Gilardoni, Bussi
   corresponding_author_positions:
