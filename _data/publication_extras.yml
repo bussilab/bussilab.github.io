@@ -7,6 +7,7 @@
 
 # Arxiv IDs are directly searched from arXiv. If they are not
 # found, they can be added here using something like:
+- arxiv: "2612.19174"
 - arxiv: "2607.07186"
 
 # Handles are directly searched from IRIS. If they are not
