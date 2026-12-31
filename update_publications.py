@@ -5,12 +5,49 @@ import os
 import yaml
 import requests
 import re
+import subprocess
 import tqdm
 from bs4 import BeautifulSoup
 from xml.etree import ElementTree
 from dateutil import parser
+from urllib.parse import urlencode
 
 user_agent="IRIS metadata fetch (contact: bussi@sissa.it)"
+
+
+def fetch_iris_html(url, params=None):
+    """Fetch IRIS HTML with the curl options tested against its Cloudflare proxy."""
+    if params:
+        separator = "&" if "?" in url else "?"
+        url += separator + urlencode(params)
+
+    try:
+        response = subprocess.run(
+            [
+                "curl", "--fail", "--silent", "--show-error", "--location",
+                "--http1.1", "--connect-timeout", "10", "--max-time", "30",
+                "--retry", "2",
+                "--user-agent", user_agent,
+                "--header", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "--header", "Accept-Language: en-US,en;q=0.9",
+                "--url", url,
+            ],
+            capture_output=True,
+            encoding="utf-8",
+            check=True,
+            timeout=100,
+        )
+    except FileNotFoundError as error:
+        raise RuntimeError("IRIS downloads require curl to be installed") from error
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(
+            f"Unable to fetch IRIS URL {url}: {error.stderr.strip()}"
+        ) from error
+    except subprocess.TimeoutExpired as error:
+        raise RuntimeError(f"Timed out fetching IRIS URL {url}") from error
+
+    return response.stdout
+
 
 csv_fields = (
     "authors", "title", "journal", "volume", "page", "year",
@@ -349,13 +386,11 @@ def parse_raw_iris_data(raw_data,grants=None):
     
 def iris_get(handle,*,base_url="https://iris.sissa.it/handle/",raw=False,parsed=True,grants=None):
     url=f"{base_url}{handle}?mode=full"
-    response=requests.get(url,headers={"User-Agent":user_agent})
-    if response.status_code != 200:
-        raise RuntimeError(response.status_code)
+    html = fetch_iris_html(url)
         
     if grants is None:
         grants=[]
-    soup = BeautifulSoup(response.text,"html.parser")
+    soup = BeautifulSoup(html,"html.parser")
     # Extract data
     raw_data = []
     rows = soup.find_all('tr')  # Find all table rows
@@ -583,14 +618,10 @@ def iris_fetch_handles(author_name, max_pages=10):
         params_template["start"] = page * 100
         
         # Make the request
-        response = requests.get(base_url, params=params_template, headers={"User-Agent":user_agent})
-        
-        if response.status_code != 200:
-            print(f"Error fetching page {page}: {response.status_code}")
-            break
+        html = fetch_iris_html(base_url, params=params_template)
         
         # Search for "handle" in the response text
-        handles = re.findall(r'<a href="/handle/([^"]+)"', response.text)
+        handles = re.findall(r'<a href="/handle/([^"]+)"', html)
         if not handles:
             print(f"No more handles found on page {page}. Stopping.")
             break
