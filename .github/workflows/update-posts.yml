@@ -1,8 +1,7 @@
 name: Update Posts and Publications
 
 on:
-  schedule:
-    - cron: "0 6,18 * * *"  # Runs at 06:00 and 18:00 UTC → 07:00/19:00 in winter, 08:00/20:00 in summer
+  # Scheduled updates run daily at 07:00 Europe/Rome on mular via bussilab cron.
   workflow_dispatch: # Allows manual triggering
 
 jobs:

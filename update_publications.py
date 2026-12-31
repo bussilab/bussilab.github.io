@@ -25,7 +25,9 @@ def fetch_iris_html(url, params=None):
         response = subprocess.run(
             [
                 "curl", "--fail", "--silent", "--show-error", "--location",
-                "--http1.1", "--connect-timeout", "10", "--max-time", "30",
+                # This TLS handshake avoids the Cloudflare challenge seen on mular.
+                "--http1.1", "--tlsv1.2", "--tls-max", "1.2",
+                "--connect-timeout", "10", "--max-time", "30",
                 "--retry", "2",
                 "--user-agent", user_agent,
                 "--header", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
