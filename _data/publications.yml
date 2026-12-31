@@ -1,3 +1,9 @@
+- arxiv: '2612.19174'
+  authors: Alibakhshi, Bussi, Heinlein, Laio
+  tags:
+  - '#preprint'
+  title: Checkpoint-selection strategies can strongly impact generalization and hyperparameter
+    selection in molecular machine learning
 - arxiv: '2507.14413'
   authors: "Colizzi, Bl\xE1zquez-S\xE1nchez, Bussi, Andr\xE9, Ballabio, Bayer, Bertocchini,\
     \ Butensch\xF6n, Carosati, Piero, Pede-Mattatelli, Faggian, Favaro, Fernandes,\
